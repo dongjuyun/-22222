@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나에게 딱 맞는 교내 학습 장소는 어디일까?</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --primary-hover: #4338ca;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+      --border: #e2e8f0;
+      --accent: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      padding: 32px 24px;
+      transition: all 0.3s ease;
+    }
+
+    /* 시작 화면 */
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 24px;
+      line-height: 1.35;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-sub);
+      margin-bottom: 28px;
+    }
+
+    .info-box {
+      background: #f1f5f9;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 16px;
+      background: var(--primary);
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      margin-top: 10px;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    /* 진행 바 */
+    .progress-wrap {
+      margin-bottom: 24px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* 질문 화면 */
+    .q-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 24px;
+      min-height: 56px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 18px 16px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .prev-btn {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 13px;
+      margin-top: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    /* 결과 화면 */
+    .result-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .result-emoji {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .result-type-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .result-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .result-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #334155;
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .spot-card {
+      background: var(--primary-light);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .spot-card.sub {
+      background: #f1f5f9;
+    }
+
+    .spot-rank {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .spot-card.sub .spot-rank {
+      background: #64748b;
+    }
+
+    .spot-name {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .spot-detail {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    .spot-tip {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .spot-card.sub .spot-tip {
+      color: #475569;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. 시작 화면 -->
+    <div id="start-screen">
+      <span class="badge">창의적 사고와 협력적 소통 실습</span>
+      <h1>나에게 딱 맞는<br>교내 학습 장소는 어디일까?</h1>
+      <p class="subtitle">
+        시험기간마다 자습 자리를 찾아 헤매는 자습 유목민 탈출 프로젝트!<br>
+        10개의 간단한 질문으로 나의 감각 민감도와 학습 성향을 분석해 우리 학교 최적의 공부 명당을 추천해 드립니다.
+      </p>
+      <div class="info-box">
+        📊 <strong>교내 설문 데이터 기반 분석</strong><br>
+        재학생 설문 결과 <strong>86.7%</strong>가 소음·공기질·혼잡도 때문에 자리를 옮긴 경험이 있다고 답했습니다. 나에게 꼭 맞는 공간을 찾아보세요!
+      </div>
+      <button class="btn" onclick="startTest()">테스트 시작하기</button>
+    </div>
+
+    <!-- 2. 질문 화면 -->
+    <div id="quiz-screen" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="q-number">Q1 / 10</span>
+          <span id="q-percent">10%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <h2 class="q-title" id="question-text">질문이 여기에 표시됩니다.</h2>
+      <div id="options-container"></div>
+
+      <button class="prev-btn" id="prev-btn" onclick="prevQuestion()">← 이전 질문으로</button>
+    </div>
+
+    <!-- 3. 결과 화면 -->
+    <div id="result-screen" class="hidden">
+      <div class="result-header">
+        <div class="result-emoji" id="res-emoji">🎧</div>
+        <div class="result-type-label" id="res-label">유형 1</div>
+        <h2 class="result-title" id="res-title">유형 이름</h2>
+      </div>
+
+      <div class="result-desc" id="res-desc">유형 설명</div>
+
+      <div class="spot-card">
+        <span class="spot-rank">1순위 추천 명당</span>
+        <div class="spot-name" id="spot1-name">공간 이름</div>
+        <div class="spot-detail" id="spot1-detail">공간 특징</div>
+        <div class="spot-tip" id="spot1-tip">💡 활용 팁</div>
+      </div>
+
+      <div class="spot-card sub">
+        <span class="spot-rank">2순위 대안 공간</span>
+        <div class="spot-name" id="spot2-name">공간 이름</div>
+        <div class="spot-detail" id="spot2-detail">공간 특징</div>
+        <div class="spot-tip" id="spot2-tip">💡 참고 사항</div>
+      </div>
+
+      <button class="btn" onclick="copyResult()">결과 링크/텍스트 복사하기</button>
+      <button class="btn btn-outline" onclick="restartTest()">테스트 다시하기</button>
+    </div>
+  </div>
+
+  <script>
+    // 10개 질문 데이터 (scores: [유형1(정적), 유형2(백색소음/개방), 유형3(공기/환기), 유형4(실전/효율)])
+    const questions = [
+      {
+        q: "Q1. 공부할 때 주변 소리는 어느 정도가 가장 집중이 잘 되나요?",
+        options: [
+          { text: "책장 넘기는 소리나 속삭임도 거슬린다. 완전한 정적이 최고!", scores: [3, 0, 0, 0] },
+          { text: "너무 적막하면 오히려 졸리다. 적당한 생활 소음이 있어야 집중된다.", scores: [0, 3, 0, 0] }
+        ]
+      },
+      {
+        q: "Q2. 자습 중 가장 참기 힘든 방해 요소는 무엇인가요?",
+        options: [
+          { text: "옆에서 들리는 작은 잡담 소리나 발소리 등 청각적 자극", scores: [2, 0, 0, 1] },
+          { text: "환기가 안 되어 텁텁한 공기나 공간 특유의 답답한 냄새", scores: [0, 0, 3, 0] }
+        ]
+      },
+      {
+        q: "Q3. 쉬는 시간 종이 울리고 자습 시간이 시작됐을 때 나의 행동은?",
+        options: [
+          { text: "짐을 챙겨 이동하는 시간도 아깝다! 내 자리에서 바로 공부를 시작한다.", scores: [0, 0, 0, 3] },
+          { text: "현재 교실 분위기가 어수선하다면 조금 멀더라도 나에게 맞는 곳으로 이동한다.", scores: [1, 1, 1, 0] }
+        ]
+      },
+      {
+        q: "Q4. 내가 선호하는 학습 공간의 시야와 개방감은?",
+        options: [
+          { text: "시야가 탁 트이고 바람이 잘 통해 가슴이 뻥 뚫리는 개방된 공간", scores: [0, 1, 2, 0] },
+          { text: "주변 시선이 차단되고 나만의 영역이 확보되는 차분하고 안정된 공간", scores: [2, 0, 0, 1] }
+        ]
+      },
+      {
+        q: "Q5. 5층이나 별관처럼 조금 멀리 떨어진 학습 공간에 대한 생각은?",
+        options: [
+          { text: "조용히 몰입만 할 수 있다면 5층 계단쯤은 기꺼이 올라간다.", scores: [3, 0, 0, 0] },
+          { text: "왔다 갔다 하는 데 에너지를 쓰기 싫다. 접근성이 좋은 곳이 최고다.", scores: [0, 1, 0, 2] }
+        ]
+      },
+      {
+        q: "Q6. 사람이 어느 정도 모여 있는 공간에서 공부할 때 나는?",
+        options: [
+          { text: "사람들이 함께 공부하는 적당한 활기 속에서 오히려 자극을 받는다.", scores: [0, 3, 0, 0] },
+          { text: "사람이 많으면 공기도 탁해지고 신경이 쓰여서 한적한 곳을 찾게 된다.", scores: [1, 0, 2, 0] }
+        ]
+      },
+      {
+        q: "Q7. 시험 직전, 실전 감각을 끌어올리기 위해 더 중요하다고 생각하는 것은?",
+        options: [
+          { text: "실제 시험을 치르는 교실과 가장 비슷한 환경에서 시간 재며 공부하기", scores: [0, 0, 0, 3] },
+          { text: "머리 아프지 않게 맑은 공기를 마시며 쾌적한 컨디션 유지하기", scores: [0, 0, 3, 0] }
+        ]
+      },
+      {
+        q: "Q8. 공부하다가 머리가 멍해지고 집중력이 떨어질 때 나의 대처법은?",
+        options: [
+          { text: "창문 근처나 바람이 통하는 트인 공간으로 나가 공기를 쐬며 공부한다.", scores: [0, 1, 2, 0] },
+          { text: "귀마개나 이어폰을 끼고 주변 자극을 차단한 채 문제 풀이에만 파고든다.", scores: [2, 0, 0, 1] }
+        ]
+      },
+      {
+        q: "Q9. '글빛나루'처럼 넓고 수용인원이 많은 개방형 공간에 대한 나의 생각은?",
+        options: [
+          { text: "분위기도 자유롭고 적당한 백색소음이 있어서 공부할 맛이 난다!", scores: [0, 3, 0, 0] },
+          { text: "사람이 몰리면 소음이 커져서 깊은 암기나 고난도 문제를 풀기엔 아쉽다.", scores: [2, 0, 1, 0] }
+        ]
+      },
+      {
+        q: "Q10. 내가 생각하는 '최고의 공부 명당' 한 줄 정의는?",
+        options: [
+          { text: "이동 동선 낭비 없이 내 책상에서 곧바로 효율을 뽑아내는 곳", scores: [0, 0, 0, 3] },
+          { text: "내 감각(소리·공기·시야)을 방해하지 않아 오래 앉아 있어도 지치지 않는 곳", scores: [1, 1, 1, 0] }
+        ]
+      }
+    ];
+
+    // 4가지 유형 결과 데이터 (사용자 제공 공간 특징 완벽 반영)
+    const results = [
+      {
+        emoji: "🎧",
+        label: "유형 1 · 정적 몰입형",
+        title: "바늘 떨어지는 소리도 캐치하는 '고요한 심해의 잠수부'",
+        desc: "작은 소음이나 주변의 움직임에도 집중력이 쉽게 깨지는 타입입니다. 자극이 차단된 조용한 환경에서 혼자 깊이 파고들 때 폭발적인 학습 효율을 발휘합니다.",
+        spot1: {
+          name: "1순위: 자기주도학습실",
+          detail: "교내 공간 중 가장 정숙한 분위기가 유지되어 소음 방해 없이 고도의 집중력을 발휘할 수 있습니다.",
+          tip: "💡 5층에 위치해 이동이 조금 불편할 수 있으니, 한 번 올라갈 때 필요한 교재와 필기구를 완벽히 챙겨가세요!"
+        },
+        spot2: {
+          name: "2순위: 동백관",
+          detail: "조용한 학습 분위기가 조성되어 있고 수용인원도 넉넉해 안정적으로 몰입하기 좋습니다.",
+          tip: "💡 거리가 다소 멀기 때문에 자습 시간이 길게 확보된 날 이용하면 이동 시간 대비 효율이 극대화됩니다."
+        }
+      },
+      {
+        emoji: "☕",
+        label: "유형 2 · 개방 백색소음형",
+        title: "적당한 활기가 에너지가 되는 '카공족 감성 러너'",
+        desc: "너무 적막하고 폐쇄된 공간에서는 오히려 잠이 오거나 답답함을 느끼는 타입입니다. 시야가 탁 트인 공간에서 적당한 생활 소음과 함께 공부할 때 리듬이 살아납니다.",
+        spot1: {
+          name: "1순위: 글빛나루",
+          detail: "수용인원이 많고 적당한 생활 소음이 어우러져 답답함 없이 자유롭고 활기찬 분위기에서 공부할 수 있습니다.",
+          tip: "💡 사람이 많이 몰리는 시간대에는 소음이 커질 수 있으니, 암기보다는 문제 풀이·과제·복습 위주로 활용해보세요!"
+        },
+        spot2: {
+          name: "2순위: 복도 (개방형 학습 구역)",
+          detail: "탁 트인 시야와 적당한 주변 소음이 있어 졸음을 쫓고 기분 전환하며 공부하기에 제격입니다.",
+          tip: "💡 쉬는 시간 이동 인원이 많을 수 있으니 짧은 집중 루틴(30~40분)으로 활용하는 것을 추천합니다."
+        }
+      },
+      {
+        emoji: "🌿",
+        label: "유형 3 · 쾌적 환기 우선형",
+        title: "맑은 공기가 곧 집중력인 '쾌적함 최우선 산림욕러'",
+        desc: "답답한 실내 공기나 냄새에 예민해 환기 상태와 쾌적한 공기질이 학습 컨디션을 좌우하는 타입입니다. 시야가 트이고 바람이 잘 통하는 곳에서 지치지 않고 오래 공부합니다.",
+        spot1: {
+          name: "1순위: 빈 교실",
+          detail: "조용하면서도 수용인원이 넉넉하고, 무엇보다 공기가 쾌적해 답답함 없이 온전히 공부에 집중할 수 있습니다.",
+          tip: "💡 자습 시작 전 창문을 살짝 열어 환기해 두면 나만의 쾌적한 프라이빗 스터디룸이 완성됩니다!"
+        },
+        spot2: {
+          name: "2순위: 복도",
+          detail: "공기 순환이 잘 되어 쾌적하고 시야가 탁 트여 있어 실내 특유의 답답한 냄새나 텁텁함이 전혀 없습니다.",
+          tip: "💡 소음이 어느 정도 있는 편이므로, 공기질이 중요한 날 가벼운 이어폰(백색소음)과 함께 이용하면 완벽합니다."
+        }
+      },
+      {
+        emoji: "⚡",
+        label: "유형 4 · 이동 최소화 실전 효율형",
+        title: "이동 시간 1분도 아끼는 '실전 감각 효율주의자'",
+        desc: "자리를 찾아 돌아다니는 시간과 에너지 자체가 아까운 현실적인 효율파입니다. 실제 시험을 보는 교실과 가장 비슷한 환경에서 실전 감각을 유지하며 공부할 때 가장 높은 성과를 냅니다.",
+        spot1: {
+          name: "1순위: 본인 교실",
+          detail: "이동하지 않고 내 좌석에서 곧바로 몰입을 이어갈 수 있으며, 실제 시험장과 동일한 환경이라 실전 감각 유지에 최적입니다.",
+          tip: "💡 주변 소음이나 공기가 다소 답답할 수 있으므로, 자습 전 교실 환기를 제안하고 노이즈 캔슬링/귀마개를 챙기면 약점을 보완할 수 있어요!"
+        },
+        spot2: {
+          name: "2순위: 도서관",
+          detail: "조용한 분위기 속에서 수용인원이 많아 자리를 잡기 수월하며, 이동 후 바로 정돈된 학습 모드로 전환하기 좋습니다.",
+          tip: "💡 오래 앉아 있으면 공기가 다소 답답하게 느껴질 수 있으니 중간중간 가벼운 스트레칭과 환기를 병행해 주세요."
+        }
+      }
+    ];
+
+    let currentStep = 0;
+    let userAnswers = []; // 각 문항에서 선택한 옵션 인덱스 저장
+
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+
+    function startTest() {
+      currentStep = 0;
+      userAnswers = [];
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const qData = questions[currentStep];
+      document.getElementById("q-number").innerText = `Q${currentStep + 1} / ${questions.length}`;
+      const percent = Math.round(((currentStep + 1) / questions.length) * 100);
+      document.getElementById("q-percent").innerText = `${percent}%`;
+      document.getElementById("progress-fill").style.width = `${percent}%`;
+
+      document.getElementById("question-text").innerText = qData.q;
+
+      const optionsContainer = document.getElementById("options-container");
+      optionsContainer.innerHTML = "";
+
+      qData.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerText = opt.text;
+        btn.onclick = () => selectOption(idx);
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById("prev-btn").style.visibility = currentStep === 0 ? "hidden" : "visible";
+    }
+
+    function selectOption(optionIndex) {
+      userAnswers[currentStep] = optionIndex;
+      if (currentStep < questions.length - 1) {
+        currentStep++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentStep > 0) {
+        currentStep--;
+        renderQuestion();
+      }
+    }
+
+    function showResult() {
+      const totalScores = [0, 0, 0, 0];
+
+      userAnswers.forEach((optIdx, qIdx) => {
+        const scoreArr = questions[qIdx].options[optIdx].scores;
+        for (let i = 0; i < 4; i++) {
+          totalScores[i] += scoreArr[i];
+        }
+      });
+
+      // 최고 점수 유형 찾기
+      let maxScore = -1;
+      let bestTypeIndex = 0;
+      totalScores.forEach((score, idx) => {
+        if (score > maxScore) {
+          maxScore = score;
+          bestTypeIndex = idx;
+        }
+      });
+
+      const res = results[bestTypeIndex];
+      document.getElementById("res-emoji").innerText = res.emoji;
+      document.getElementById("res-label").innerText = res.label;
+      document.getElementById("res-title").innerText = res.title;
+      document.getElementById("res-desc").innerText = res.desc;
+
+      document.getElementById("spot1-name").innerText = res.spot1.name;
+      document.getElementById("spot1-detail").innerText = res.spot1.detail;
+      document.getElementById("spot1-tip").innerText = res.spot1.tip;
+
+      document.getElementById("spot2-name").innerText = res.spot2.name;
+      document.getElementById("spot2-detail").innerText = res.spot2.detail;
+      document.getElementById("spot2-tip").innerText = res.spot2.tip;
+
+      quizScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+    }
+
+    function restartTest() {
+      startTest();
+    }
+
+    function copyResult() {
+      const title = document.getElementById("res-title").innerText;
+      const spot1 = document.getElementById("spot1-name").innerText;
+      const text = `[나에게 딱 맞는 교내 학습 장소 테스트]\n나의 학습공간 유형: ${title}\n추천 명당: ${spot1}`;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("결과가 클립보드에 복사되었습니다! 친구들에게 공유해보세요 😊");
+      });
+    }
+  </script>
+</body>
+</html>
